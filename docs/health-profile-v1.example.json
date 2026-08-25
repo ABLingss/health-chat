@@ -1,0 +1,130 @@
+{
+  "schemaVersion": 1,
+  "profileId": "local_demo_profile",
+  "updatedAt": "2026-08-25T00:00:00.000Z",
+  "identity": {
+    "displayName": "演示用户",
+    "birthDate": "1992-06-15",
+    "sexAtBirth": "female",
+    "genderIdentity": null,
+    "heightCm": 165,
+    "timezone": "Asia/Shanghai"
+  },
+  "goals": [
+    {
+      "code": "fat_loss",
+      "priority": 1,
+      "target": "12 周减少 4 kg，同时保持力量",
+      "constraints": ["不接受极低碳饮食"]
+    }
+  ],
+  "body": {
+    "weightKg": 62,
+    "waistCm": 76,
+    "bodyFatPercent": 27,
+    "restingHeartRateBpm": 65,
+    "bloodPressure": { "systolic": 112, "diastolic": 72, "measuredAt": "2026-08-24" },
+    "weightHistory": []
+  },
+  "diet": {
+    "pattern": "omnivore",
+    "mealsPerDay": 3,
+    "proteinEstimateG": 65,
+    "waterMl": 1600,
+    "caffeine": { "servings": 2, "latestTime": "16:00" },
+    "alcoholServingsPerWeek": 1,
+    "restrictions": [],
+    "allergies": ["shellfish"],
+    "intolerances": ["lactose"],
+    "dislikedFoods": ["香菜"],
+    "budgetLevel": "medium",
+    "cookingTimeMinutes": 25,
+    "kitchenAccess": true,
+    "typicalMeals": {
+      "breakfast": "咖啡、面包、鸡蛋",
+      "lunch": "公司食堂",
+      "dinner": "米饭、蔬菜、肉类",
+      "snacks": "水果或酸奶"
+    },
+    "digestion": {
+      "bowelFrequency": "daily",
+      "bloating": "sometimes",
+      "reflux": "rarely"
+    }
+  },
+  "activity": {
+    "occupationActivity": "sedentary",
+    "stepsDailyAverage": 6200,
+    "trainingDaysPerWeek": 3,
+    "trainingMinutesPerWeek": 150,
+    "types": ["strength", "walking"],
+    "experience": "intermediate",
+    "availableEquipment": ["gym"],
+    "injuriesOrLimitations": ["右膝深蹲时偶尔不适"],
+    "preferredTrainingTimes": ["evening"]
+  },
+  "recovery": {
+    "sleepHoursAverage": 6.7,
+    "sleepQuality": "fair",
+    "bedTime": "00:20",
+    "wakeTime": "07:30",
+    "daytimeSleepiness": "sometimes",
+    "stressLevel0to10": 7,
+    "stressSources": ["work"],
+    "morningLightMinutes": 5
+  },
+  "medical": {
+    "conditions": [],
+    "symptoms": ["下午容易疲劳"],
+    "medications": [],
+    "supplements": [
+      { "name": "维生素 D3", "dose": "1000 IU", "frequency": "daily" }
+    ],
+    "surgeries": [],
+    "familyHistory": ["母亲有 2 型糖尿病"],
+    "pregnancyStatus": "not_pregnant",
+    "menstrualCycle": {
+      "status": "regular",
+      "averageLengthDays": 29,
+      "lastPeriodDate": "2026-08-08"
+    },
+    "clinicianRestrictions": []
+  },
+  "labs": [
+    {
+      "code": "hba1c",
+      "label": "糖化血红蛋白",
+      "value": 5.5,
+      "unit": "%",
+      "collectedAt": "2026-07-20",
+      "referenceRange": { "low": 4, "high": 5.6 },
+      "source": "manual"
+    }
+  ],
+  "wearables": {
+    "source": "manual",
+    "sleepScore7d": null,
+    "hrvRmssd7d": null,
+    "restingHeartRate7d": 65,
+    "steps7d": 6200
+  },
+  "dailyCheckIn": {
+    "date": "2026-08-25",
+    "weightKg": 62,
+    "sleepHours": 6.4,
+    "sleepQuality0to5": 3,
+    "energy0to5": 2,
+    "soreness0to5": 1,
+    "stress0to5": 4,
+    "appetite0to5": 3,
+    "plannedTraining": "strength",
+    "availableMinutes": 45,
+    "notes": "今晚有聚餐"
+  },
+  "consent": {
+    "cloudAi": true,
+    "cloudBackup": false,
+    "analytics": false,
+    "acceptedAt": "2026-08-25T00:00:00.000Z"
+  }
+}
