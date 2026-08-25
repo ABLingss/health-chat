@@ -313,7 +313,9 @@ export function App() {
     const enhanced = await enhancePlanWithAi(persistedProfile, safeCheckIn, baseline);
     if (enhanced.source === 'ai') { await storage.savePlan(enhanced); setPlan(enhanced); }
   };
-  const updatePlan = async (nextPlan: DailyPlan) => { setPlan(nextPlan); await storage.savePlan(nextPlan); };
+  // Only reveal feedback changes after IndexedDB commits, so a refresh can never
+  // show a state that looked saved but was still in flight.
+  const updatePlan = async (nextPlan: DailyPlan) => { await storage.savePlan(nextPlan); setPlan(nextPlan); };
   const clearAll = async () => { await storage.clearAll(); setProfile(emptyProfile()); setPlan(null); setInitialStep(0); setStage('welcome'); };
 
   if (stage === 'loading') return <main class="loading"><span class="brand-dot" /><p>正在读取本地档案…</p></main>;

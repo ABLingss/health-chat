@@ -25,16 +25,17 @@ npm run dev
 
 ```bash
 npm test
+npm run test:e2e
 npm run check
 npm run build
 ```
 
-静态站点输出到 `dist/`，Node 云函数单文件输出到 `dist/api/index.mjs`。
+首次运行端到端测试前执行 `npm exec playwright install --with-deps chromium`。静态站点输出到 `dist/`，Node 云函数单文件输出到 `functions/api/dist/index.mjs`，二者可独立部署。
 
 ## DeepSeek 云函数（可选）
 
 1. 复制 `.env.example` 中的变量到云函数平台 Secret/环境变量，填写 `DEEPSEEK_API_KEY`。
-2. 将 `dist/api/index.mjs` 部署为 Node 22 云函数，入口为 `index.handler`。
+2. 将 `functions/api/dist/index.mjs` 部署为 Node 22 云函数，入口为 `index.handler`。
 3. 把站点的同源 `/v1/daily-plan` 路径路由到该函数。
 
 API key 只由服务端读取，不能使用 `VITE_` 前缀。前端仅在用户主动勾选云端 AI 同意后发送去标识化摘要；高风险安全模式完全不调用模型。云函数不记录请求体或健康字段，模型失败、超时或输出不合规时返回确定性规则计划。

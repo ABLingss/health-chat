@@ -6,20 +6,21 @@
   "scripts": {
     "dev": "vite",
     "build": "npm run check && vite build && npm run build:api",
-    "build:api": "esbuild functions/api/src/index.ts --bundle --platform=node --format=esm --target=node22 --outfile=dist/api/index.mjs",
+    "build:api": "esbuild functions/api/src/index.ts --bundle --platform=node --format=esm --target=node22 --outfile=functions/api/dist/index.mjs",
     "check": "tsc --noEmit",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "test:e2e": "playwright test"
   },
   "dependencies": {
-    "@preact/signals": "^2.3.0",
     "idb": "^8.0.3",
     "preact": "^10.27.2",
     "valibot": "^1.1.0"
   },
   "devDependencies": {
-    "@types/node": "^22.17.2",
+    "@playwright/test": "^1.62.1",
     "@preact/preset-vite": "^2.10.2",
+    "@types/node": "^22.17.2",
     "esbuild": "^0.25.9",
     "typescript": "^5.9.2",
     "vite": "^7.1.3",
