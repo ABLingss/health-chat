@@ -6,6 +6,7 @@ import { emptyProfile, type DailyCheckIn, type DailyPlan, type HealthProfile, ty
 
 type Stage = 'loading' | 'welcome' | 'onboarding' | 'app';
 type Tab = 'analysis' | 'today' | 'store' | 'me';
+type AiStream = { phase: 'reasoning' | 'content'; reasoning: string; content: string } | null;
 
 const goalOptions = [
   ['fat_loss', '轻松减脂', '改善饮食结构，不走极端'],
@@ -184,7 +185,7 @@ const kindCopy: Record<PlanAction['kind'], { number: string; label: string; icon
   nutrition: { number: '01', label: '营养', icon: '◒' }, movement: { number: '02', label: '运动', icon: '↗' }, recovery: { number: '03', label: '恢复', icon: '☾' },
 };
 
-function TodayView({ plan, onUpdate }: { plan: DailyPlan; onUpdate: (plan: DailyPlan) => Promise<void> }) {
+function TodayView({ plan, onUpdate, aiStream }: { plan: DailyPlan; onUpdate: (plan: DailyPlan) => Promise<void>; aiStream: AiStream | null }) {
   const completed = plan.actions.filter((action) => action.status === 'completed').length;
   const updateStatus = (id: string, status: PlanAction['status']) => onUpdate({ ...plan, actions: plan.actions.map((action) => action.id === id ? { ...action, status } : action) });
   return <div class="page today-page">
@@ -197,6 +198,11 @@ function TodayView({ plan, onUpdate }: { plan: DailyPlan; onUpdate: (plan: Daily
       <small>{plan.source === 'ai' ? '规则校验 + AI 表达' : '本地规则生成 · 无需联网'}</small>
     </section>
     {plan.safety.notices.length > 0 && <aside class="warning"><strong>安全提醒</strong>{plan.safety.notices.map((notice) => <p>{notice}</p>)}</aside>}
+    {aiStream && <section class="ai-stream-card">
+      <div class="ai-stream-head"><span class="pulse" />AI 正在润色建议表达{aiStream.phase === 'reasoning' ? ' · 思考中' : ' · 生成中'}</div>
+      {aiStream.reasoning && <details><summary>查看思考过程</summary><pre class="reasoning-text">{aiStream.reasoning}</pre></details>}
+      {aiStream.phase === 'content' && aiStream.content && <pre class="content-text">{aiStream.content}</pre>}
+    </section>}
     <div class="action-list">
       {plan.actions.map((action) => {
         const meta = kindCopy[action.kind];
@@ -274,6 +280,7 @@ export function App() {
   const [plan, setPlan] = useState<DailyPlan | null>(null);
   const [initialStep, setInitialStep] = useState(0);
   const [tab, setTab] = useState<Tab>('today');
+  const [aiStream, setAiStream] = useState<AiStream>(null);
 
   useEffect(() => {
     void (async () => {
@@ -310,7 +317,14 @@ export function App() {
     const baseline = generateRulePlan(persistedProfile, safeCheckIn);
     await Promise.all([storage.saveProfile(persistedProfile), storage.saveCheckIn(safeCheckIn), storage.savePlan(baseline)]);
     setProfile(persistedProfile); setPlan(baseline); setStage('app'); setTab('today');
-    const enhanced = await enhancePlanWithAi(persistedProfile, safeCheckIn, baseline);
+    const enhanced = await enhancePlanWithAi(persistedProfile, safeCheckIn, baseline, (event) => {
+      setAiStream((prev) => {
+        const current = prev ?? { phase: event.type === 'reasoning' ? 'reasoning' : 'content', reasoning: '', content: '' };
+        if (event.type === 'reasoning') return { ...current, phase: 'reasoning', reasoning: current.reasoning + event.text };
+        return { ...current, phase: 'content', content: current.content + event.text };
+      });
+    });
+    setAiStream(null);
     if (enhanced.source === 'ai') { await storage.savePlan(enhanced); setPlan(enhanced); }
   };
   // Only reveal feedback changes after IndexedDB commits, so a refresh can never
@@ -324,7 +338,7 @@ export function App() {
   if (!planForViews) return null;
 
   return <div class="app-shell">
-    {tab === 'today' && <TodayView plan={planForViews} onUpdate={updatePlan} />}
+    {tab === 'today' && <TodayView plan={planForViews} onUpdate={updatePlan} aiStream={aiStream} />}
     {tab === 'analysis' && <AnalysisView plan={planForViews} profile={profile} />}
     {tab === 'store' && <StoreView />}
     {tab === 'me' && <MeView profile={profile} onEdit={() => { setInitialStep(0); setStage('onboarding'); }} onClear={clearAll} />}

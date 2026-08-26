@@ -5,5 +5,6 @@ export default defineConfig({
   plugins: [preact()],
   server: {
     port: 5173,
+    proxy: { '/v1/daily-plan': 'http://localhost:8787' },
   },
 });

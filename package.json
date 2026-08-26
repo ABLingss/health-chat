@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "dev:api": "npm run build:api && node --env-file=.env scripts/dev-api.mjs",
     "build": "npm run check && vite build && npm run build:api",
     "build:api": "esbuild functions/api/src/index.ts --bundle --platform=node --format=esm --target=node22 --outfile=functions/api/dist/index.mjs",
     "check": "tsc --noEmit",

@@ -16,10 +16,11 @@
 
 ```bash
 npm install
-npm run dev
+npm run dev:api   # 终端 1：本地运行 DeepSeek 云函数（支持流式）
+npm run dev       # 终端 2：前端开发服务器
 ```
 
-打开终端提示的本地地址即可。模型代理未运行或未配置时，前端会自动使用完整的本地规则计划，不影响演示。
+打开终端提示的本地地址即可。`dev:api` 在 8787 端口运行同一份云函数代码，vite 会把 `/v1/daily-plan` 代理过去；未运行或未配置时前端自动使用完整的本地规则计划，不影响演示。
 
 ## 验证与构建
 
@@ -34,11 +35,11 @@ npm run build
 
 ## DeepSeek 云函数（可选）
 
-1. 复制 `.env.example` 中的变量到云函数平台 Secret/环境变量，填写 `DEEPSEEK_API_KEY`。
+1. 复制 `.env.example` 中的变量到云函数平台 Secret/环境变量，填写 `DEEPSEEK_API_KEY`。默认模型 `deepseek-v4-flash`，开启 Thinking（`DEEPSEEK_REASONING_EFFORT=high`），可通过环境变量调整模型、`DEEPSEEK_MAX_TOKENS` 与 `DEEPSEEK_TIMEOUT_MS`。
 2. 将 `functions/api/dist/index.mjs` 部署为 Node 22 云函数，入口为 `index.handler`。
 3. 把站点的同源 `/v1/daily-plan` 路径路由到该函数。
 
-API key 只由服务端读取，不能使用 `VITE_` 前缀。前端仅在用户主动勾选云端 AI 同意后发送去标识化摘要；高风险安全模式完全不调用模型。云函数不记录请求体或健康字段，模型失败、超时或输出不合规时返回确定性规则计划。
+API key 只由服务端读取，不能使用 `VITE_` 前缀。前端仅在用户主动勾选云端 AI 同意后发送去标识化摘要，并以 SSE 流式展示模型的思考与润色文本；最终仍以安全规则校验为准。高风险安全模式完全不调用模型。云函数不记录请求体或健康字段，模型失败、超时或输出不合规时回退为确定性规则计划。
 
 ## 数据与医疗边界
 
